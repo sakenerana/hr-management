@@ -1,5 +1,6 @@
 import { App, Button, Checkbox, InputNumber, Select, Table } from "antd";
 import { useMemo, useState } from "react";
+import AppBreadcrumb from "../../components/AppBreadcrumb";
 
 const initialItems = [
   {
@@ -123,7 +124,11 @@ export default function EmployeeStatusEtcPage() {
   };
 
   return (
-    <div className="space-y-3 px-0.5 py-0"><div className="grid gap-6 xl:grid-cols-[minmax(0,0.98fr)_minmax(0,1fr)]">
+    <div className="space-y-3 px-0.5 py-0">
+      <div className="flex items-center">
+        <AppBreadcrumb parent="Manage Employee" current="Employee Status etc." />
+      </div>
+      <div className="grid gap-6 xl:grid-cols-[minmax(0,0.98fr)_minmax(0,1fr)]">
         <section className="rounded-sm border border-slate-200 bg-white shadow-sm">
           <div className="border-t-2 border-amber-500 px-5 py-4">
             <h2 className="mb-0 text-[18px] font-normal text-slate-900">Setup</h2>

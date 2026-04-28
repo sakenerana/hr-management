@@ -23,11 +23,6 @@ const initialInactiveIps = [
   { key: "i2", ipAddress: "old-danao.ddns.net", description: "Retired Danao fallback", status: "inactive" },
 ];
 
-const company = {
-  label: "Cebu CFI Community Cooperative",
-  subtitle: "CFI Bldg. Capitol Compound, Capitol Site, Cebu City, Cebu 6000 Philippines",
-};
-
 export default function PublicIpAddressPage() {
   const { message } = App.useApp();
   const [activeIps, setActiveIps] = useState(initialActiveIps);
@@ -97,17 +92,6 @@ export default function PublicIpAddressPage() {
     <div className="space-y-3 px-0.5 py-0">
       <div className="flex items-center">
         <AppBreadcrumb parent="Schedule Setup" current="Public IP Address" />
-      </div>
-      <div className="rounded-sm border border-slate-200 bg-[#3f7fb8] px-5 py-6 text-white shadow-sm">
-        <div className="flex flex-col gap-4 md:flex-row md:items-center">
-          <div className="flex h-[72px] w-[72px] items-center justify-center rounded-full bg-white text-[18px] font-bold text-[#3f7fb8] shadow-sm">
-            CFI
-          </div>
-          <div>
-            <div className="text-[22px] font-normal md:text-[28px]">{company.label}</div>
-            <div className="text-sm text-blue-50 md:text-[16px]">{company.subtitle}</div>
-          </div>
-        </div>
       </div>
 
       <div className="grid gap-6 xl:grid-cols-[minmax(0,1.02fr)_minmax(0,1fr)]">

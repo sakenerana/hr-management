@@ -1,5 +1,6 @@
 import {
   AppstoreOutlined,
+  BankOutlined,
   AuditOutlined,
   CalendarOutlined,
   ClockCircleOutlined,
@@ -34,6 +35,15 @@ import { useHrStore } from "../store/hrStore";
 const { Content, Header, Sider } = Layout;
 const { Search } = Input;
 type MenuItem = Required<MenuProps>["items"][number];
+
+const drawerMenuLabel = (label: string) => (
+  <span className="drawer-menu-label flex items-center justify-between gap-2 pr-1">
+    <span>{label}</span>
+    <span className="drawer-menu-chevron text-[13px] leading-none" aria-hidden>
+      ›
+    </span>
+  </span>
+);
 
 const portalChildren = [
   { key: "/portal/leave", label: "Leave" },
@@ -74,12 +84,94 @@ const guidelinesChildren = [
   { key: "/guidelines", label: "Employee Guidelines" },
 ];
 const dtrChildren = [
-  { key: "/dashboard?dtr=posted", label: "Posted" },
-  { key: "/dashboard?dtr=monitoring", label: "Monitoring" },
-  { key: "/dashboard?dtr=inquiry", label: "Inquiry" },
+  { key: "/dtr/posted", label: "Posted" },
+  { key: "/dtr/monitoring", label: "Monitoring" },
+  { key: "/dtr/inquiry", label: "Inquiry" },
 ];
 const ipAddressChildren = [
   { key: "/schedule-setup/public-ip", label: "Public IP Address" },
+];
+const administrationChildren = [
+  { key: "/employees?drawer=administration", label: "Employees", badge: "342" },
+  { key: "/periods?drawer=administration", label: "Periods" },
+  { key: "/payroll?drawer=administration", label: "Payroll" },
+  { key: "/deductions?drawer=administration", label: "Deductions" },
+  { key: "/daily-time-record?drawer=administration", label: "Daily Time Record" },
+  { key: "/dtr-monitoring?drawer=administration", label: "DTR Monitoring" },
+  { key: "/performance-based-record?drawer=administration", label: "Performance Based Record" },
+  { key: "/leave-applications?drawer=administration", label: "Leave" },
+  { key: "/advances-applications?drawer=administration", label: "Advances" },
+  { key: "/overtime-applications?drawer=administration", label: "Overtime" },
+  { key: "/undertime-applications?drawer=administration", label: "Undertime" },
+  { key: "/travel-order-applications?drawer=administration", label: "Travel Order" },
+  { key: "/change-shift-applications?drawer=administration", label: "Change Shift" },
+  { key: "/change-dayoff-applications?drawer=administration", label: "Change Dayoff" },
+  { key: "/complaint-applications?drawer=administration", label: "Complaint" },
+  { key: "/users?drawer=administration", label: "Users", badge: "3" },
+  { key: "/admin-settings?drawer=administration", label: "Settings" },
+];
+const reportChildren = [
+  { key: "/employees?drawer=report&report=employee", label: "Employee Report" },
+  { key: "/subscriptions?drawer=report&report=gov-contribution", label: "Government Contribution Report" },
+  { key: "/payroll?drawer=report&report=payroll-factor", label: "Payroll Factor Report" },
+  { key: "/payroll?drawer=report&report=payroll-summary", label: "Payroll Summary" },
+  { key: "/dashboard?drawer=report&report=custom", label: "Custom Report" },
+  { key: "/subscriptions?drawer=report&report=remittance", label: "Remittance Accounting Report" },
+];
+const productivityToolsChildren = [
+  { key: "/memorandum?drawer=productivity-tools", label: "Memorandum" },
+  { key: "/employees?drawer=productivity-tools&tool=pms", label: "PMS" },
+  { key: "/offense-sanctions?drawer=productivity-tools", label: "Offense Sanctions" },
+  { key: "/offense-natures?drawer=productivity-tools", label: "Offense Natures" },
+  { key: "/offense-levels?drawer=productivity-tools", label: "Offense levels" },
+  { key: "/code-of-conduct-nature?drawer=productivity-tools", label: "Code of Conduct" },
+];
+const assetManagementChildren = [
+  { key: "/asset-types?drawer=asset-management", label: "Asset Types" },
+  { key: "/location-types?drawer=asset-management", label: "Location Types" },
+  { key: "/brand-types?drawer=asset-management", label: "Brand Types" },
+  { key: "/model-types?drawer=asset-management", label: "Model Types" },
+  { key: "/supplier-types?drawer=asset-management", label: "Supplier Types" },
+  { key: "/condition-types?drawer=asset-management", label: "Condition Types" },
+];
+const applicationSetupChildren = [
+  { key: "/application-setup/overtime-types?drawer=application-setup", label: "Overtime Types" },
+  { key: "/application-setup/leave-types?drawer=application-setup", label: "Leave Types" },
+  { key: "/portal/travel-order?drawer=application-setup&type=travel-order", label: "Travel Order Types" },
+  { key: "/portal/advances?drawer=application-setup&type=advances", label: "Advances Types" },
+];
+const premiumSetupChildren = [
+  { key: "/subscriptions?drawer=premium-setup&premium=philhealth", label: "PhilHealth" },
+  { key: "/subscriptions?drawer=premium-setup&premium=sss", label: "SSS Premium" },
+  { key: "/payroll?drawer=premium-setup&premium=withholding-tax", label: "Witholding Tax" },
+];
+const deductionsEarningsChildren = [
+  { key: "/subscriptions?drawer=deductions-earnings&deduction=institution", label: "Deduction Institutions" },
+  { key: "/employees?drawer=deductions-earnings&deduction=benefits", label: "Employee Benefits" },
+  { key: "/payroll?drawer=deductions-earnings&deduction=employee-deductions", label: "Employee Deductions" },
+  { key: "/subscriptions?drawer=deductions-earnings&deduction=pledge", label: "Pledge Types" },
+];
+const manageFormulaChildren = [
+  { key: "/payroll?drawer=manage-formula&formula=report-columns", label: "Report Columns" },
+  { key: "/payroll?drawer=manage-formula&formula=report-designer", label: "Report Designer" },
+  { key: "/manage-employee/departments?drawer=manage-formula&formula=cost-center", label: "Cost Center" },
+];
+const billsChildren = [
+  { key: "/subscriptions?drawer=bills&bill=per-subscription", label: "Billing per Subscription" },
+  { key: "/subscriptions?drawer=bills&bill=history", label: "Billing History" },
+];
+const applicationApproversChildren = [
+  { key: "/users?drawer=application-approvers&approver=assigning", label: "Approver's Assigning" },
+  { key: "/roles?drawer=application-approvers&approver=list", label: "Approvers" },
+  { key: "/guidelines?drawer=application-approvers&approver=duration", label: "Duration" },
+];
+const evaluationChildren = [
+  { key: "/employees?drawer=evaluation&evaluation=ratings", label: "Ratings" },
+  { key: "/manage-employee/guidelines?drawer=evaluation&evaluation=templates", label: "Templates" },
+  { key: "/guidelines?drawer=evaluation&evaluation=questions", label: "Questions" },
+  { key: "/users?drawer=evaluation&evaluation=evaluator-groups", label: "Evaluator Groups" },
+  { key: "/dashboard?drawer=evaluation&evaluation=evaluations", label: "Evaluations" },
+  { key: "/roles?drawer=evaluation&evaluation=evaluator-tags", label: "Evaluator Tags" },
 ];
 
 const drawerSections = [
@@ -90,6 +182,17 @@ const drawerSections = [
   { key: "guidelines-section", subtitle: "Guidelines", title: "Guidelines", items: guidelinesChildren },
   { key: "dtr", subtitle: "DTR", title: "Daily Time Record", items: dtrChildren },
   { key: "ip-address-setup", subtitle: "Network", title: "IP Address Setup", items: ipAddressChildren },
+  { key: "administration", subtitle: "Admin", title: "Administration", items: administrationChildren },
+  { key: "report", subtitle: "Reports", title: "Report", items: reportChildren },
+  { key: "productivity-tools", subtitle: "Tools", title: "Productivity Tools", items: productivityToolsChildren },
+  { key: "asset-management", subtitle: "Assets", title: "Asset Management", items: assetManagementChildren },
+  { key: "application-setup", subtitle: "Apps", title: "Application Setup", items: applicationSetupChildren },
+  { key: "premium-setup", subtitle: "Premium", title: "Premium Setup", items: premiumSetupChildren },
+  { key: "deductions-earnings", subtitle: "Compensation", title: "Deductions / Earnings", items: deductionsEarningsChildren },
+  { key: "manage-formula", subtitle: "Formula", title: "Manage Formula", items: manageFormulaChildren },
+  { key: "bills", subtitle: "Billing", title: "Bills", items: billsChildren },
+  { key: "application-approvers", subtitle: "Approvals", title: "Application Approvers", items: applicationApproversChildren },
+  { key: "evaluation", subtitle: "Assessment", title: "Evaluation", items: evaluationChildren },
 ];
 
 const navItems: MenuItem[] = [
@@ -97,32 +200,32 @@ const navItems: MenuItem[] = [
   {
     key: "portal-drawer",
     icon: <UserOutlined />,
-    label: "Employee Portal",
+    label: drawerMenuLabel("Employee Portal"),
   },
   {
     key: "user-management",
     icon: <UserOutlined />,
-    label: "User Management",
+    label: drawerMenuLabel("User Management"),
   },
   {
     key: "manage-employee",
     icon: <TeamOutlined />,
-    label: "Manage Employee",
+    label: drawerMenuLabel("Manage Employee"),
   },
   {
     key: "schedule-setup",
     icon: <CalendarOutlined />,
-    label: "Schedule Setup",
+    label: drawerMenuLabel("Schedule Setup"),
   },
   {
     key: "guidelines-section",
     icon: <FileTextOutlined />,
-    label: "Guidelines",
+    label: drawerMenuLabel("Guidelines"),
   },
   {
     key: "dtr",
     icon: <IdcardOutlined />,
-    label: "DTR",
+    label: drawerMenuLabel("DTR"),
   },
   {
     key: "/subscriptions",
@@ -137,7 +240,62 @@ const navItems: MenuItem[] = [
   {
     key: "ip-address-setup",
     icon: <CalendarOutlined />,
-    label: "I.P Address Setup",
+    label: drawerMenuLabel("I.P Address Setup"),
+  },
+  {
+    key: "administration",
+    icon: <SettingOutlined />,
+    label: drawerMenuLabel("Administration"),
+  },
+  {
+    key: "report",
+    icon: <AuditOutlined />,
+    label: drawerMenuLabel("Report"),
+  },
+  {
+    key: "productivity-tools",
+    icon: <SolutionOutlined />,
+    label: drawerMenuLabel("Productivity Tools"),
+  },
+  {
+    key: "asset-management",
+    icon: <AppstoreOutlined />,
+    label: drawerMenuLabel("Asset Management"),
+  },
+  {
+    key: "application-setup",
+    icon: <FileTextOutlined />,
+    label: drawerMenuLabel("Application Setup"),
+  },
+  {
+    key: "premium-setup",
+    icon: <BankOutlined />,
+    label: drawerMenuLabel("Premium Setup"),
+  },
+  {
+    key: "deductions-earnings",
+    icon: <CreditCardOutlined />,
+    label: drawerMenuLabel("Deductions / Earnings"),
+  },
+  {
+    key: "manage-formula",
+    icon: <AppstoreOutlined />,
+    label: drawerMenuLabel("Manage Formula"),
+  },
+  {
+    key: "bills",
+    icon: <WalletOutlined />,
+    label: drawerMenuLabel("Bills"),
+  },
+  {
+    key: "application-approvers",
+    icon: <SafetyCertificateOutlined />,
+    label: drawerMenuLabel("Application Approvers"),
+  },
+  {
+    key: "evaluation",
+    icon: <AuditOutlined />,
+    label: drawerMenuLabel("Evaluation"),
   },
 ];
 
@@ -160,11 +318,16 @@ export default function AppLayout() {
     [employees, profile.employeeId],
   );
 
+  const currentPathWithSearch = `${location.pathname}${location.search}`;
+
   const activeSectionFromPath =
+    drawerSections.find((section) => {
+      return section.items.some((item) => item.key === currentPathWithSearch);
+    }) ||
     drawerSections.find((section) => {
       return section.items.some((item) => {
         if (item.key.includes("?")) {
-          return `${location.pathname}${location.search}` === item.key;
+          return currentPathWithSearch === item.key;
         }
         return location.pathname.startsWith(item.key);
       });
@@ -193,6 +356,7 @@ export default function AppLayout() {
   const activeDrawerSection = drawerSections.find((section) => section.key === activeDrawerKey) || null;
 
   const getDrawerItemMeta = (key: string, label: string) => {
+    const baseKey = key.split("?")[0];
     const map: Record<string, { icon: JSX.Element; hint: string }> = {
       "/portal/leave": { icon: <ScheduleOutlined />, hint: "Time-off request" },
       "/portal/overtime": { icon: <WalletOutlined />, hint: "Extra hours filing" },
@@ -205,12 +369,82 @@ export default function AppLayout() {
       "/roles": { icon: <SafetyCertificateOutlined />, hint: "Access roles" },
       "/guidelines": { icon: <FileTextOutlined />, hint: "Policy library" },
       "/schedule-setup/public-ip": { icon: <SettingOutlined />, hint: "Trusted networks" },
+      "/employees": { icon: <TeamOutlined />, hint: "Employee records" },
+      "/periods": { icon: <CalendarOutlined />, hint: "Attendance period" },
+      "/payroll": { icon: <WalletOutlined />, hint: "Payroll processing" },
+      "/subscriptions": { icon: <CreditCardOutlined />, hint: "Deduction setup" },
+      "/deductions": { icon: <CreditCardOutlined />, hint: "Deduction setup" },
+      "/daily-time-record": { icon: <NotificationOutlined />, hint: "Attendance review" },
+      "/dtr-monitoring": { icon: <NotificationOutlined />, hint: "Attendance review" },
+      "/performance-based-record": { icon: <NotificationOutlined />, hint: "Attendance review" },
+      "/leave-applications": { icon: <ScheduleOutlined />, hint: "Leave processing" },
+      "/advances-applications": { icon: <CreditCardOutlined />, hint: "Advance applications" },
+      "/overtime-applications": { icon: <ClockCircleOutlined />, hint: "Overtime applications" },
+      "/undertime-applications": { icon: <AuditOutlined />, hint: "Undertime applications" },
+      "/travel-order-applications": { icon: <SolutionOutlined />, hint: "Travel order applications" },
+      "/change-shift-applications": { icon: <UserSwitchOutlined />, hint: "Schedule change applications" },
+      "/change-dayoff-applications": { icon: <CalendarOutlined />, hint: "Dayoff swap applications" },
+      "/complaint-applications": { icon: <MessageOutlined />, hint: "Complaint applications" },
+      "/admin-settings": { icon: <SettingOutlined />, hint: "System preferences" },
+      "/memorandum": { icon: <FileTextOutlined />, hint: "Memo templates" },
+      "/offense-sanctions": { icon: <AuditOutlined />, hint: "Policy controls" },
+      "/offense-natures": { icon: <AuditOutlined />, hint: "Policy controls" },
+      "/offense-levels": { icon: <AuditOutlined />, hint: "Policy controls" },
+      "/code-of-conduct-nature": { icon: <SafetyCertificateOutlined />, hint: "Behavior standards" },
+      "/asset-types": { icon: <AppstoreOutlined />, hint: "Asset catalog setup" },
+      "/location-types": { icon: <CalendarOutlined />, hint: "Asset location mapping" },
+      "/brand-types": { icon: <AppstoreOutlined />, hint: "Asset catalog setup" },
+      "/model-types": { icon: <AppstoreOutlined />, hint: "Asset catalog setup" },
+      "/supplier-types": { icon: <TeamOutlined />, hint: "Vendor setup" },
+      "/condition-types": { icon: <AuditOutlined />, hint: "Asset condition rules" },
+      "/application-setup/overtime-types": { icon: <ClockCircleOutlined />, hint: "Overtime setup rules" },
+      "/application-setup/leave-types": { icon: <ScheduleOutlined />, hint: "Leave classification" },
+      "/dtr/posted": { icon: <NotificationOutlined />, hint: "Attendance review" },
+      "/dtr/monitoring": { icon: <NotificationOutlined />, hint: "Attendance review" },
+      "/dtr/inquiry": { icon: <NotificationOutlined />, hint: "Attendance review" },
     };
 
-    if (map[key]) return map[key];
-    if (key.includes("schedule")) return { icon: <CalendarOutlined />, hint: "Configuration" };
-    if (key.includes("manage-employee")) return { icon: <TeamOutlined />, hint: "Employee master data" };
-    if (key.includes("dashboard?dtr")) return { icon: <NotificationOutlined />, hint: "Attendance review" };
+    if (map[baseKey]) return map[baseKey];
+    if (baseKey.includes("schedule")) return { icon: <CalendarOutlined />, hint: "Configuration" };
+    if (baseKey.includes("manage-employee")) return { icon: <TeamOutlined />, hint: "Employee master data" };
+    if (baseKey.includes("dashboard")) return { icon: <NotificationOutlined />, hint: "Attendance review" };
+    if (label.toLowerCase().includes("report")) return { icon: <FileTextOutlined />, hint: "Generated report view" };
+    if (label.toLowerCase().includes("offense")) return { icon: <AuditOutlined />, hint: "Policy controls" };
+    if (label.toLowerCase().includes("memorandum")) return { icon: <FileTextOutlined />, hint: "Memo templates" };
+    if (label.toLowerCase().includes("conduct")) return { icon: <SafetyCertificateOutlined />, hint: "Behavior standards" };
+    if (label.toLowerCase().includes("pms")) return { icon: <TeamOutlined />, hint: "Performance monitoring" };
+    if (label.toLowerCase().includes("asset")) return { icon: <AppstoreOutlined />, hint: "Asset catalog setup" };
+    if (label.toLowerCase().includes("supplier")) return { icon: <TeamOutlined />, hint: "Vendor setup" };
+    if (label.toLowerCase().includes("location")) return { icon: <CalendarOutlined />, hint: "Asset location mapping" };
+    if (label.toLowerCase().includes("condition")) return { icon: <AuditOutlined />, hint: "Asset condition rules" };
+    if (label.toLowerCase().includes("overtime types")) return { icon: <ClockCircleOutlined />, hint: "Overtime setup rules" };
+    if (label.toLowerCase().includes("leave types")) return { icon: <ScheduleOutlined />, hint: "Leave classification" };
+    if (label.toLowerCase().includes("travel order")) return { icon: <SolutionOutlined />, hint: "Travel request templates" };
+    if (label.toLowerCase().includes("advances types")) return { icon: <CreditCardOutlined />, hint: "Advance request policies" };
+    if (label.toLowerCase().includes("philhealth")) return { icon: <BankOutlined />, hint: "Health contribution setup" };
+    if (label.toLowerCase().includes("sss")) return { icon: <SafetyCertificateOutlined />, hint: "Social security setup" };
+    if (label.toLowerCase().includes("witholding") || label.toLowerCase().includes("withholding")) {
+      return { icon: <WalletOutlined />, hint: "Tax deduction setup" };
+    }
+    if (label.toLowerCase().includes("deduction institution")) return { icon: <CalendarOutlined />, hint: "Institution master list" };
+    if (label.toLowerCase().includes("employee benefits")) return { icon: <TeamOutlined />, hint: "Benefit mapping" };
+    if (label.toLowerCase().includes("employee deductions")) return { icon: <CreditCardOutlined />, hint: "Deduction entries" };
+    if (label.toLowerCase().includes("pledge")) return { icon: <AuditOutlined />, hint: "Pledge category setup" };
+    if (label.toLowerCase().includes("report columns")) return { icon: <FileTextOutlined />, hint: "Column definition setup" };
+    if (label.toLowerCase().includes("report designer")) return { icon: <SolutionOutlined />, hint: "Report layout builder" };
+    if (label.toLowerCase().includes("cost center")) return { icon: <BankOutlined />, hint: "Cost allocation groups" };
+    if (label.toLowerCase().includes("billing per subscription")) return { icon: <CreditCardOutlined />, hint: "Subscription invoice rules" };
+    if (label.toLowerCase().includes("billing history")) return { icon: <FileTextOutlined />, hint: "Past billing records" };
+    if (label.toLowerCase().includes("assigning")) return { icon: <UserSwitchOutlined />, hint: "Assign approval flows" };
+    if (label.toLowerCase().includes("approvers")) return { icon: <SafetyCertificateOutlined />, hint: "Approver master list" };
+    if (label.toLowerCase().includes("duration")) return { icon: <ClockCircleOutlined />, hint: "Approval timing rules" };
+    if (label.toLowerCase().includes("ratings")) return { icon: <AuditOutlined />, hint: "Scoring scales" };
+    if (label.toLowerCase().includes("templates")) return { icon: <FileTextOutlined />, hint: "Evaluation form templates" };
+    if (label.toLowerCase().includes("questions")) return { icon: <MessageOutlined />, hint: "Question bank" };
+    if (label.toLowerCase().includes("evaluator groups")) return { icon: <TeamOutlined />, hint: "Reviewer group setup" };
+    if (label.toLowerCase().includes("evaluations")) return { icon: <NotificationOutlined />, hint: "Evaluation cycles" };
+    if (label.toLowerCase().includes("evaluator tags")) return { icon: <SafetyCertificateOutlined />, hint: "Evaluator labels" };
+    if (label.toLowerCase().includes("setting")) return { icon: <SettingOutlined />, hint: "System preferences" };
     return { icon: <AppstoreOutlined />, hint: `${label} module` };
   };
 
@@ -332,16 +566,22 @@ export default function AppLayout() {
                       <span className="block truncate text-[10px] leading-4 text-slate-400">{meta.hint}</span>
                     </span>
 
-                    <span
-                      className={[
-                        "inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full transition",
-                        active
-                          ? "bg-blue-400/20 text-blue-100"
-                          : "bg-slate-800 text-slate-400 group-hover:bg-slate-700 group-hover:text-slate-200",
-                      ].join(" ")}
-                    >
-                      <RightCircleFilled className="text-[10px]" />
-                    </span>
+                    {item.badge ? (
+                      <span className="inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-sky-500 px-1.5 text-[10px] font-semibold text-white">
+                        {item.badge}
+                      </span>
+                    ) : (
+                      <span
+                        className={[
+                          "inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full transition",
+                          active
+                            ? "bg-blue-400/20 text-blue-100"
+                            : "bg-slate-800 text-slate-400 group-hover:bg-slate-700 group-hover:text-slate-200",
+                        ].join(" ")}
+                      >
+                        <RightCircleFilled className="text-[10px]" />
+                      </span>
+                    )}
                   </button>
                 );
               })}
@@ -390,11 +630,3 @@ export default function AppLayout() {
     </Layout>
   );
 }
-
-
-
-
-
-
-
-

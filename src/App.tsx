@@ -13,6 +13,28 @@ import GuidelinesPage from "./pages/ManageEmployee/GuidelinesPage";
 import OtherFileTypesPage from "./pages/ManageEmployee/OtherFileTypesPage";
 import PayFrequencyPage from "./pages/ManageEmployee/PayFrequencyPage";
 import LeavesPage from "./pages/Leaves/LeavesPage";
+import AdminLeaveApplicationsPage from "./pages/Leaves/AdminLeaveApplicationsPage";
+import AdminAdvancesApplicationsPage from "./pages/Advances/AdminAdvancesApplicationsPage";
+import AdminOvertimeApplicationsPage from "./pages/Overtime/AdminOvertimeApplicationsPage";
+import AdminUndertimeApplicationsPage from "./pages/Undertime/AdminUndertimeApplicationsPage";
+import AdminTravelOrderApplicationsPage from "./pages/TravelOrder/AdminTravelOrderApplicationsPage";
+import AdminChangeShiftApplicationsPage from "./pages/ChangeShift/AdminChangeShiftApplicationsPage";
+import AdminChangeDayoffApplicationsPage from "./pages/ChangeDayoff/AdminChangeDayoffApplicationsPage";
+import AdminComplaintApplicationsPage from "./pages/Complaint/AdminComplaintApplicationsPage";
+import AdminSettingsPage from "./pages/Settings/AdminSettingsPage";
+import MemorandumPage from "./pages/ProductivityTools/MemorandumPage";
+import OffenseSanctionsPage from "./pages/ProductivityTools/OffenseSanctionsPage";
+import OffenseNaturesPage from "./pages/ProductivityTools/OffenseNaturesPage";
+import OffenseLevelsPage from "./pages/ProductivityTools/OffenseLevelsPage";
+import CodeOfConductNaturePage from "./pages/ProductivityTools/CodeOfConductNaturePage";
+import AssetTypesPage from "./pages/AssetManagement/AssetTypesPage";
+import LocationTypesPage from "./pages/AssetManagement/LocationTypesPage";
+import BrandTypesPage from "./pages/AssetManagement/BrandTypesPage";
+import ModelTypesPage from "./pages/AssetManagement/ModelTypesPage";
+import SupplierTypesPage from "./pages/AssetManagement/SupplierTypesPage";
+import ConditionTypesPage from "./pages/AssetManagement/ConditionTypesPage";
+import OvertimeTypesPage from "./pages/ApplicationSetup/OvertimeTypesPage";
+import LeaveTypesPage from "./pages/ApplicationSetup/LeaveTypesPage";
 import SalaryGradesPage from "./pages/ManageEmployee/SalaryGradesPage";
 import PayrollPage from "./pages/Payroll/PayrollPage";
 import OnlineInOutPage from "./pages/OnlineInOut/OnlineInOutPage";
@@ -29,11 +51,22 @@ import ScheduleTemplatesPage from "./pages/ScheduleSetup/ScheduleTemplatesPage";
 import RolesPage from "./pages/Users/RolesPage";
 import UsersPage from "./pages/Users/UsersPage";
 import SubscriptionsPage from "./pages/Subscriptions/SubscriptionsPage";
+import DeductionsPage from "./pages/Deductions/DeductionsPage";
+import DailyTimeRecordPage from "./pages/DTR/DailyTimeRecordPage";
+import AdminDtrMonitoringPage from "./pages/DTR/AdminDtrMonitoringPage";
+import AdminPerformanceBasedRecordPage from "./pages/DTR/AdminPerformanceBasedRecordPage";
+import InquiryPage from "./pages/DTR/InquiryPage";
+import MonitoringPage from "./pages/DTR/MonitoringPage";
+import PostedPage from "./pages/DTR/PostedPage";
+import LoginPage from "./pages/Auth/LoginPage";
+import SignupPage from "./pages/Auth/SignupPage";
 
 export default function App() {
   return (
     <BrowserRouter>
       <Routes>
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/signup" element={<SignupPage />} />
         <Route path="/" element={<AppLayout />}>
           <Route index element={<Navigate to="/dashboard" replace />} />
           <Route path="dashboard" element={<DashboardPage />} />
@@ -60,12 +93,42 @@ export default function App() {
           <Route path="schedule-setup/public-ip" element={<PublicIpAddressPage />} />
           <Route path="guidelines" element={<GuidelinesPage />} />
           <Route path="employees" element={<EmployeesPage />} />
-          <Route path="attendance" element={<AttendancePage />} />
+          <Route path="periods" element={<AttendancePage />} />
+          <Route path="attendance" element={<Navigate to="/periods" replace />} />
           <Route path="leaves" element={<LeavesPage />} />
+          <Route path="leave-applications" element={<AdminLeaveApplicationsPage />} />
+          <Route path="advances-applications" element={<AdminAdvancesApplicationsPage />} />
+          <Route path="overtime-applications" element={<AdminOvertimeApplicationsPage />} />
+          <Route path="undertime-applications" element={<AdminUndertimeApplicationsPage />} />
+          <Route path="travel-order-applications" element={<AdminTravelOrderApplicationsPage />} />
+          <Route path="change-shift-applications" element={<AdminChangeShiftApplicationsPage />} />
+          <Route path="change-dayoff-applications" element={<AdminChangeDayoffApplicationsPage />} />
+          <Route path="complaint-applications" element={<AdminComplaintApplicationsPage />} />
+          <Route path="admin-settings" element={<AdminSettingsPage />} />
+          <Route path="memorandum" element={<MemorandumPage />} />
+          <Route path="offense-sanctions" element={<OffenseSanctionsPage />} />
+          <Route path="offense-natures" element={<OffenseNaturesPage />} />
+          <Route path="offense-levels" element={<OffenseLevelsPage />} />
+          <Route path="code-of-conduct-nature" element={<CodeOfConductNaturePage />} />
+          <Route path="asset-types" element={<AssetTypesPage />} />
+          <Route path="location-types" element={<LocationTypesPage />} />
+          <Route path="brand-types" element={<BrandTypesPage />} />
+          <Route path="model-types" element={<ModelTypesPage />} />
+          <Route path="supplier-types" element={<SupplierTypesPage />} />
+          <Route path="condition-types" element={<ConditionTypesPage />} />
+          <Route path="application-setup/overtime-types" element={<OvertimeTypesPage />} />
+          <Route path="application-setup/leave-types" element={<LeaveTypesPage />} />
           <Route path="payroll" element={<PayrollPage />} />
           <Route path="online-in-out" element={<OnlineInOutPage />} />
           <Route path="portal" element={<EmployeePortalPage />} />
           <Route path="portal/:requestType" element={<PortalRequestPage />} />
+          <Route path="daily-time-record" element={<DailyTimeRecordPage />} />
+          <Route path="dtr-monitoring" element={<AdminDtrMonitoringPage />} />
+          <Route path="performance-based-record" element={<AdminPerformanceBasedRecordPage />} />
+          <Route path="dtr/posted" element={<PostedPage />} />
+          <Route path="dtr/monitoring" element={<MonitoringPage />} />
+          <Route path="dtr/inquiry" element={<InquiryPage />} />
+          <Route path="deductions" element={<DeductionsPage />} />
           <Route path="subscriptions" element={<SubscriptionsPage />} />
         </Route>
       </Routes>
