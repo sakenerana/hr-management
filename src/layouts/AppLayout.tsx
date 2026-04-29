@@ -111,12 +111,12 @@ const administrationChildren = [
   { key: "/admin-settings?drawer=administration", label: "Settings" },
 ];
 const reportChildren = [
-  { key: "/employees?drawer=report&report=employee", label: "Employee Report" },
-  { key: "/subscriptions?drawer=report&report=gov-contribution", label: "Government Contribution Report" },
-  { key: "/payroll?drawer=report&report=payroll-factor", label: "Payroll Factor Report" },
-  { key: "/payroll?drawer=report&report=payroll-summary", label: "Payroll Summary" },
-  { key: "/dashboard?drawer=report&report=custom", label: "Custom Report" },
-  { key: "/subscriptions?drawer=report&report=remittance", label: "Remittance Accounting Report" },
+  { key: "/employee-report?drawer=report", label: "Employee Report" },
+  { key: "/government-contribution-report?drawer=report", label: "Government Contribution Report" },
+  { key: "/payroll-factor-report?drawer=report", label: "Payroll Factor Report" },
+  { key: "/payroll-summary-report?drawer=report", label: "Payroll Summary" },
+  { key: "/custom-report?drawer=report", label: "Custom Report" },
+  { key: "/remittance-accounting-report?drawer=report", label: "Remittance Accounting Report" },
 ];
 const productivityToolsChildren = [
   { key: "/memorandum?drawer=productivity-tools", label: "Memorandum" },
@@ -141,37 +141,37 @@ const applicationSetupChildren = [
   { key: "/portal/advances?drawer=application-setup&type=advances", label: "Advances Types" },
 ];
 const premiumSetupChildren = [
-  { key: "/subscriptions?drawer=premium-setup&premium=philhealth", label: "PhilHealth" },
-  { key: "/subscriptions?drawer=premium-setup&premium=sss", label: "SSS Premium" },
-  { key: "/payroll?drawer=premium-setup&premium=withholding-tax", label: "Witholding Tax" },
+  { key: "/philhealth?drawer=premium-setup", label: "PhilHealth" },
+  { key: "/sss-premium?drawer=premium-setup", label: "SSS Premium" },
+  { key: "/withholding-tax?drawer=premium-setup", label: "Witholding Tax" },
 ];
 const deductionsEarningsChildren = [
-  { key: "/subscriptions?drawer=deductions-earnings&deduction=institution", label: "Deduction Institutions" },
-  { key: "/employees?drawer=deductions-earnings&deduction=benefits", label: "Employee Benefits" },
-  { key: "/payroll?drawer=deductions-earnings&deduction=employee-deductions", label: "Employee Deductions" },
-  { key: "/subscriptions?drawer=deductions-earnings&deduction=pledge", label: "Pledge Types" },
+  { key: "/deduction-institutions?drawer=deductions-earnings", label: "Deduction Institutions" },
+  { key: "/employee-benefits?drawer=deductions-earnings", label: "Employee Benefits" },
+  { key: "/employee-deductions?drawer=deductions-earnings", label: "Employee Deductions" },
+  { key: "/pledge-types?drawer=deductions-earnings", label: "Pledge Types" },
 ];
 const manageFormulaChildren = [
-  { key: "/payroll?drawer=manage-formula&formula=report-columns", label: "Report Columns" },
-  { key: "/payroll?drawer=manage-formula&formula=report-designer", label: "Report Designer" },
-  { key: "/manage-employee/departments?drawer=manage-formula&formula=cost-center", label: "Cost Center" },
+  { key: "/report-columns?drawer=manage-formula", label: "Report Columns" },
+  { key: "/report-designer?drawer=manage-formula", label: "Report Designer" },
+  { key: "/cost-center?drawer=manage-formula", label: "Cost Center" },
 ];
 const billsChildren = [
-  { key: "/subscriptions?drawer=bills&bill=per-subscription", label: "Billing per Subscription" },
-  { key: "/subscriptions?drawer=bills&bill=history", label: "Billing History" },
+  { key: "/billing-per-subscription?drawer=bills", label: "Billing per Subscription" },
+  { key: "/billing-history?drawer=bills", label: "Billing History" },
 ];
 const applicationApproversChildren = [
-  { key: "/users?drawer=application-approvers&approver=assigning", label: "Approver's Assigning" },
-  { key: "/roles?drawer=application-approvers&approver=list", label: "Approvers" },
-  { key: "/guidelines?drawer=application-approvers&approver=duration", label: "Duration" },
+  { key: "/approver-assigning?drawer=application-approvers", label: "Approver's Assigning" },
+  { key: "/approvers?drawer=application-approvers", label: "Approvers" },
+  { key: "/duration?drawer=application-approvers", label: "Duration" },
 ];
 const evaluationChildren = [
-  { key: "/employees?drawer=evaluation&evaluation=ratings", label: "Ratings" },
-  { key: "/manage-employee/guidelines?drawer=evaluation&evaluation=templates", label: "Templates" },
-  { key: "/guidelines?drawer=evaluation&evaluation=questions", label: "Questions" },
-  { key: "/users?drawer=evaluation&evaluation=evaluator-groups", label: "Evaluator Groups" },
-  { key: "/dashboard?drawer=evaluation&evaluation=evaluations", label: "Evaluations" },
-  { key: "/roles?drawer=evaluation&evaluation=evaluator-tags", label: "Evaluator Tags" },
+  { key: "/ratings?drawer=evaluation", label: "Ratings" },
+  { key: "/templates?drawer=evaluation", label: "Templates" },
+  { key: "/questions?drawer=evaluation", label: "Questions" },
+  { key: "/evaluator-groups?drawer=evaluation", label: "Evaluator Groups" },
+  { key: "/evaluations?drawer=evaluation", label: "Evaluations" },
+  { key: "/evaluator-tags?drawer=evaluation", label: "Evaluator Tags" },
 ];
 
 const drawerSections = [

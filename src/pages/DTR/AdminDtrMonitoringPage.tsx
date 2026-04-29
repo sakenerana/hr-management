@@ -1,4 +1,3 @@
-import { ClockCircleOutlined } from "@ant-design/icons";
 import { Button, Input, Select, Table } from "antd";
 import { useState } from "react";
 import AppBreadcrumb from "../../components/AppBreadcrumb";
@@ -26,15 +25,8 @@ export default function AdminDtrMonitoringPage() {
       </div>
 
       <section className="classic-module-shell rounded-sm border border-slate-200 bg-white shadow-sm">
-        <div className="border-b border-slate-200 px-4 py-3">
-          <h1 className="mb-0 flex items-center gap-2 text-[35px] font-normal text-slate-900">
-            <ClockCircleOutlined />
-            <span>DTR Monitoring</span>
-          </h1>
-        </div>
-
         <div className="px-4 py-4">
-          <div className="mb-4 grid gap-4 md:grid-cols-[minmax(280px,410px)_minmax(220px,280px)_auto] md:items-end">
+          <div className="mb-4 grid gap-4 border-b border-slate-200 pb-4 md:grid-cols-[minmax(280px,410px)_minmax(220px,280px)_auto] md:items-end">
             <div>
               <p className="mb-1.5 text-[15px] font-semibold text-slate-800">Employee</p>
               <Select

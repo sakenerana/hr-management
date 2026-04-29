@@ -32,13 +32,6 @@ export default function AdminComplaintApplicationsPage() {
       </div>
 
       <section className="classic-module-shell rounded-sm border border-slate-200 bg-white shadow-sm">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-4 py-3">
-          <h1 className="mb-0 flex items-center gap-2 text-[35px] font-normal text-slate-900">
-            <FileOutlined />
-            <span>Complaint Applications</span>
-          </h1>
-        </div>
-
         <div className="px-4 py-4">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
             <Button icon={<PrinterOutlined />} className="!rounded-sm !border-0 !bg-sky-500 !text-white hover:!bg-sky-600 hover:!text-white">
@@ -67,8 +60,8 @@ export default function AdminComplaintApplicationsPage() {
             </div>
 
             <div className="flex flex-col items-end gap-2">
-              <p className="mb-0 text-[22px] text-slate-700">No. of Records:{filteredRows.length}</p>
-              <div className="flex flex-wrap items-center gap-3 text-[26px] text-slate-700">
+              <p className="mb-0 text-[14px] text-slate-700">No. of Records: {filteredRows.length}</p>
+              <div className="flex flex-wrap items-center gap-3 text-base text-slate-700">
                 <span className="font-semibold">Department:</span>
                 <Select
                   value={department}

@@ -30,11 +30,7 @@ export default function AdminTravelOrderApplicationsPage() {
       </div>
 
       <section className="classic-module-shell rounded-sm border border-slate-200 bg-white shadow-sm">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-4 py-3">
-          <h1 className="mb-0 flex items-center gap-2 text-[35px] font-normal text-slate-900">
-            <FileOutlined />
-            <span>Travel Order Applications</span>
-          </h1>
+        <div className="flex flex-wrap items-center justify-end gap-3 border-b border-slate-200 px-4 py-3">
           <Button icon={<FileOutlined />} className="!rounded-sm !border-0 !bg-sky-600 !text-white hover:!bg-sky-700 hover:!text-white">
             New Travel Order
           </Button>
@@ -45,7 +41,7 @@ export default function AdminTravelOrderApplicationsPage() {
             <Button icon={<PrinterOutlined />} className="!rounded-sm !border-0 !bg-sky-500 !text-white hover:!bg-sky-600 hover:!text-white">
               Print
             </Button>
-            <div className="text-[22px] text-slate-700">No. of Records:{filteredRows.length}</div>
+            <div className="text-[14px] text-slate-700">No. of Records: {filteredRows.length}</div>
           </div>
 
           <div className="mb-3 flex flex-wrap items-end justify-between gap-3">
@@ -61,8 +57,8 @@ export default function AdminTravelOrderApplicationsPage() {
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
-              <LikeFilled className="text-[28px] text-emerald-500" />
-              <div className="flex items-center gap-2 text-[26px] text-slate-700">
+              <LikeFilled className="text-[16px] text-emerald-500" />
+              <div className="flex items-center gap-2 text-base text-slate-700">
                 <span className="font-semibold">Status:</span>
                 <Select
                   value={status}

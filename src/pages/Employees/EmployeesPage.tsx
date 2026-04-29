@@ -104,23 +104,19 @@ export default function EmployeesPage() {
       </div>
 
       <div className="classic-module-shell rounded-sm border border-slate-200 bg-white shadow-sm">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-4 py-3">
-        <h1 className="mb-0 flex items-center gap-2 text-[24px] font-normal text-slate-900">
-          <UserOutlined className="text-[20px]" />
-          <span className="text-[24px]">Employees</span>
-        </h1>
-        <Space wrap>
-          <Button icon={<DownloadOutlined />} className="!rounded-sm !bg-sky-500 !text-white hover:!bg-sky-600 hover:!text-white" onClick={() => message.info("Employee format download is not connected yet.")}>
-            Download Employee Format
-          </Button>
-          <Button icon={<UploadOutlined />} className="!rounded-sm !bg-amber-500 !text-white hover:!bg-amber-600 hover:!text-white" onClick={() => message.info("Upload workflow is not connected yet.")}>
-            Upload New Employee
-          </Button>
-          <Button type="primary" icon={<PlusOutlined />} className="!rounded-sm !bg-emerald-600 hover:!bg-emerald-700" onClick={() => setModalOpen(true)}>
-            Add New Employee
-          </Button>
-        </Space>
-      </div>
+        <div className="flex flex-wrap items-center justify-end gap-3 border-b border-slate-200 px-4 py-3">
+          <Space wrap>
+            <Button icon={<DownloadOutlined />} className="!rounded-sm !bg-sky-500 !text-white hover:!bg-sky-600 hover:!text-white" onClick={() => message.info("Employee format download is not connected yet.")}>
+              Download Employee Format
+            </Button>
+            <Button icon={<UploadOutlined />} className="!rounded-sm !bg-amber-500 !text-white hover:!bg-amber-600 hover:!text-white" onClick={() => message.info("Upload workflow is not connected yet.")}>
+              Upload New Employee
+            </Button>
+            <Button type="primary" icon={<PlusOutlined />} className="!rounded-sm !bg-emerald-600 hover:!bg-emerald-700" onClick={() => setModalOpen(true)}>
+              Add New Employee
+            </Button>
+          </Space>
+        </div>
 
         <div className="px-4 py-4">
         <div className="mb-3 grid gap-3 lg:grid-cols-[auto_1fr_auto_auto] lg:items-center">

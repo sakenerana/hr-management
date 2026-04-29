@@ -51,7 +51,34 @@ import ScheduleTemplatesPage from "./pages/ScheduleSetup/ScheduleTemplatesPage";
 import RolesPage from "./pages/Users/RolesPage";
 import UsersPage from "./pages/Users/UsersPage";
 import SubscriptionsPage from "./pages/Subscriptions/SubscriptionsPage";
+import PhilhealthSetupPage from "./pages/PremiumSetup/PhilhealthSetupPage";
+import SssPremiumSetupPage from "./pages/PremiumSetup/SssPremiumSetupPage";
+import WithholdingTaxSetupPage from "./pages/PremiumSetup/WithholdingTaxSetupPage";
+import DeductionInstitutionsPage from "./pages/DeductionsEarnings/DeductionInstitutionsPage";
+import EmployeeBenefitsPage from "./pages/DeductionsEarnings/EmployeeBenefitsPage";
+import EmployeeDeductionsPage from "./pages/DeductionsEarnings/EmployeeDeductionsPage";
+import PledgeTypesPage from "./pages/DeductionsEarnings/PledgeTypesPage";
+import ReportColumnsPage from "./pages/ManageFormula/ReportColumnsPage";
+import ReportDesignerPage from "./pages/ManageFormula/ReportDesignerPage";
+import CostCenterPage from "./pages/ManageFormula/CostCenterPage";
+import BillingHistoryPage from "./pages/Bills/BillingHistoryPage";
+import BillingPerSubscriptionPage from "./pages/Bills/BillingPerSubscriptionPage";
+import ApproverAssigningPage from "./pages/ApplicationApprovers/ApproverAssigningPage";
+import ApproversPage from "./pages/ApplicationApprovers/ApproversPage";
+import DurationPage from "./pages/ApplicationApprovers/DurationPage";
+import RatingsPage from "./pages/Evaluation/RatingsPage";
+import TemplatesPage from "./pages/Evaluation/TemplatesPage";
+import QuestionsPage from "./pages/Evaluation/QuestionsPage";
+import EvaluatorGroupsPage from "./pages/Evaluation/EvaluatorGroupsPage";
+import EvaluationsPage from "./pages/Evaluation/EvaluationsPage";
+import EvaluatorTagsPage from "./pages/Evaluation/EvaluatorTagsPage";
 import DeductionsPage from "./pages/Deductions/DeductionsPage";
+import EmployeeReportPage from "./pages/Reports/EmployeeReportPage";
+import GovernmentContributionReportPage from "./pages/Reports/GovernmentContributionReportPage";
+import PayrollFactorReportPage from "./pages/Reports/PayrollFactorReportPage";
+import PayrollSummaryReportPage from "./pages/Reports/PayrollSummaryReportPage";
+import CustomReportPage from "./pages/Reports/CustomReportPage";
+import RemittanceAccountingReportPage from "./pages/Reports/RemittanceAccountingReportPage";
 import DailyTimeRecordPage from "./pages/DTR/DailyTimeRecordPage";
 import AdminDtrMonitoringPage from "./pages/DTR/AdminDtrMonitoringPage";
 import AdminPerformanceBasedRecordPage from "./pages/DTR/AdminPerformanceBasedRecordPage";
@@ -129,7 +156,34 @@ export default function App() {
           <Route path="dtr/monitoring" element={<MonitoringPage />} />
           <Route path="dtr/inquiry" element={<InquiryPage />} />
           <Route path="deductions" element={<DeductionsPage />} />
+          <Route path="employee-report" element={<EmployeeReportPage />} />
+          <Route path="government-contribution-report" element={<GovernmentContributionReportPage />} />
+          <Route path="payroll-factor-report" element={<PayrollFactorReportPage />} />
+          <Route path="payroll-summary-report" element={<PayrollSummaryReportPage />} />
+          <Route path="custom-report" element={<CustomReportPage />} />
+          <Route path="remittance-accounting-report" element={<RemittanceAccountingReportPage />} />
           <Route path="subscriptions" element={<SubscriptionsPage />} />
+          <Route path="philhealth" element={<PhilhealthSetupPage />} />
+          <Route path="sss-premium" element={<SssPremiumSetupPage />} />
+          <Route path="withholding-tax" element={<WithholdingTaxSetupPage />} />
+          <Route path="deduction-institutions" element={<DeductionInstitutionsPage />} />
+          <Route path="employee-benefits" element={<EmployeeBenefitsPage />} />
+          <Route path="employee-deductions" element={<EmployeeDeductionsPage />} />
+          <Route path="pledge-types" element={<PledgeTypesPage />} />
+          <Route path="report-columns" element={<ReportColumnsPage />} />
+          <Route path="report-designer" element={<ReportDesignerPage />} />
+          <Route path="cost-center" element={<CostCenterPage />} />
+          <Route path="billing-history" element={<BillingHistoryPage />} />
+          <Route path="billing-per-subscription" element={<BillingPerSubscriptionPage />} />
+          <Route path="approver-assigning" element={<ApproverAssigningPage />} />
+          <Route path="approvers" element={<ApproversPage />} />
+          <Route path="duration" element={<DurationPage />} />
+          <Route path="ratings" element={<RatingsPage />} />
+          <Route path="templates" element={<TemplatesPage />} />
+          <Route path="questions" element={<QuestionsPage />} />
+          <Route path="evaluator-groups" element={<EvaluatorGroupsPage />} />
+          <Route path="evaluations" element={<EvaluationsPage />} />
+          <Route path="evaluator-tags" element={<EvaluatorTagsPage />} />
         </Route>
       </Routes>
     </BrowserRouter>

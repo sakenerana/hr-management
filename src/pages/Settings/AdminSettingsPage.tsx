@@ -6,7 +6,6 @@ import {
   PhoneOutlined,
   SettingFilled,
   SearchOutlined,
-  SettingOutlined,
   SolutionOutlined,
   UserOutlined,
   FileTextOutlined,
@@ -95,13 +94,6 @@ export default function AdminSettingsPage() {
       </div>
 
       <section className="classic-module-shell rounded-sm border border-slate-200 bg-white shadow-sm">
-        <div className="border-b border-slate-200 px-4 py-3">
-          <h1 className="mb-0 flex items-center gap-2 text-[35px] font-normal text-slate-900">
-            <SettingOutlined />
-            <span>Settings</span>
-          </h1>
-        </div>
-
         <div className="px-4 py-3">
           <div className="flex flex-wrap gap-0 overflow-hidden rounded-sm border border-slate-200">
             {tabItems.map((tab) => (
@@ -120,24 +112,59 @@ export default function AdminSettingsPage() {
 
         <div className="px-4 pb-4">
           {activeTab === "account" ? (
-            <div className="space-y-3">
-              <div className="grid h-[42px] grid-cols-[140px_1fr] rounded-none border border-slate-300">
-                <div className="flex items-center border-r border-slate-300 px-3 text-[22px] text-slate-700">Company Logo</div>
-                <div />
+            <div className="rounded-md border border-slate-200 bg-slate-50/60 p-4">
+              <div className="mb-4">
+                <p className="mb-0 text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500">Account</p>
+                <h3 className="mb-0 text-lg font-semibold text-slate-800">Profile Settings</h3>
               </div>
 
-              <Input placeholder="Email" suffix={<MailOutlined />} className={inputClass} />
-              <Input placeholder="First Name" suffix={<UserOutlined />} className={inputClass} />
-              <Input placeholder="Last Name" suffix={<UserOutlined />} className={inputClass} />
-              <Input placeholder="Company" suffix={<ApartmentOutlined />} className={inputClass} />
-              <Input placeholder="Phone Number" suffix={<PhoneOutlined />} className={inputClass} />
-              <Input placeholder="Street Address" suffix={<PushpinOutlined />} className={inputClass} />
-              <Input placeholder="City Address" suffix={<SolutionOutlined />} className={inputClass} />
-              <Input placeholder="Zip Code" suffix={<NumberOutlined />} className={inputClass} />
+              <div className="mb-4 rounded-md border border-dashed border-slate-300 bg-white p-3">
+                <p className="mb-2 text-sm font-medium text-slate-700">Company Logo</p>
+                <div className="flex min-h-[56px] items-center justify-center rounded-md border border-slate-200 bg-slate-50 text-sm text-slate-500">
+                  No logo uploaded
+                </div>
+              </div>
 
-              <Button className="!rounded-sm !border-0 !bg-emerald-600 !px-5 !text-white hover:!bg-emerald-700 hover:!text-white">
-                Update
-              </Button>
+              <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+                <div className="md:col-span-2">
+                  <label className="mb-1 block text-sm font-medium text-slate-700">Email</label>
+                  <Input placeholder="Email" suffix={<MailOutlined />} className="!rounded-md !border-slate-300 !py-2" />
+                </div>
+                <div>
+                  <label className="mb-1 block text-sm font-medium text-slate-700">First Name</label>
+                  <Input placeholder="First Name" suffix={<UserOutlined />} className="!rounded-md !border-slate-300 !py-2" />
+                </div>
+                <div>
+                  <label className="mb-1 block text-sm font-medium text-slate-700">Last Name</label>
+                  <Input placeholder="Last Name" suffix={<UserOutlined />} className="!rounded-md !border-slate-300 !py-2" />
+                </div>
+                <div>
+                  <label className="mb-1 block text-sm font-medium text-slate-700">Company</label>
+                  <Input placeholder="Company" suffix={<ApartmentOutlined />} className="!rounded-md !border-slate-300 !py-2" />
+                </div>
+                <div>
+                  <label className="mb-1 block text-sm font-medium text-slate-700">Phone Number</label>
+                  <Input placeholder="Phone Number" suffix={<PhoneOutlined />} className="!rounded-md !border-slate-300 !py-2" />
+                </div>
+                <div>
+                  <label className="mb-1 block text-sm font-medium text-slate-700">Street Address</label>
+                  <Input placeholder="Street Address" suffix={<PushpinOutlined />} className="!rounded-md !border-slate-300 !py-2" />
+                </div>
+                <div>
+                  <label className="mb-1 block text-sm font-medium text-slate-700">City Address</label>
+                  <Input placeholder="City Address" suffix={<SolutionOutlined />} className="!rounded-md !border-slate-300 !py-2" />
+                </div>
+                <div>
+                  <label className="mb-1 block text-sm font-medium text-slate-700">Zip Code</label>
+                  <Input placeholder="Zip Code" suffix={<NumberOutlined />} className="!rounded-md !border-slate-300 !py-2" />
+                </div>
+              </div>
+
+              <div className="mt-4 border-t border-slate-200 pt-3">
+                <Button className="!rounded-md !border-0 !bg-emerald-600 !px-5 !text-white hover:!bg-emerald-700 hover:!text-white">
+                  Update
+                </Button>
+              </div>
             </div>
           ) : activeTab === "access" ? (
             <div className="space-y-3">
@@ -187,118 +214,157 @@ export default function AdminSettingsPage() {
               ]}
             />
           ) : activeTab === "system" ? (
-            <div className="space-y-3">
-              <label className="block text-[30px] font-semibold text-slate-800">Report Header</label>
-              <Input defaultValue="Golden Garfields Development Corporation" className={inputClass} />
+            <div className="rounded-md border border-slate-200 bg-slate-50/60 p-4">
+              <div className="mb-4">
+                <p className="mb-0 text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500">Company Settings</p>
+                <h3 className="mb-0 text-lg font-semibold text-slate-800">System Information</h3>
+              </div>
 
-              <label className="block text-[30px] font-semibold text-slate-800">Report Address</label>
-              <Input defaultValue="Balao,Barili,Cebu" className={inputClass} />
+              <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+                <div className="md:col-span-2">
+                  <label className="mb-1 block text-sm font-medium text-slate-700">Report Header</label>
+                  <Input defaultValue="Golden Garfields Development Corporation" className="!rounded-md !border-slate-300 !py-2" />
+                </div>
+                <div className="md:col-span-2">
+                  <label className="mb-1 block text-sm font-medium text-slate-700">Report Address</label>
+                  <Input defaultValue="Balao,Barili,Cebu" className="!rounded-md !border-slate-300 !py-2" />
+                </div>
+                <div>
+                  <label className="mb-1 block text-sm font-medium text-slate-700">Report Contact Number</label>
+                  <Input placeholder="Report Contact Number" className="!rounded-md !border-slate-300 !py-2" />
+                </div>
+                <div>
+                  <label className="mb-1 block text-sm font-medium text-slate-700">Company Type</label>
+                  <Input placeholder="Company Type" className="!rounded-md !border-slate-300 !py-2" />
+                </div>
+                <div>
+                  <label className="mb-1 block text-sm font-medium text-slate-700">HR Supervisor</label>
+                  <Input placeholder="HR Supervisor" className="!rounded-md !border-slate-300 !py-2" />
+                </div>
+                <div>
+                  <label className="mb-1 block text-sm font-medium text-slate-700">General Manager</label>
+                  <Input placeholder="General Manager" className="!rounded-md !border-slate-300 !py-2" />
+                </div>
+                <div>
+                  <label className="mb-1 block text-sm font-medium text-slate-700">Whole Day Duty (Hrs)</label>
+                  <Input defaultValue="8" className="!rounded-md !border-slate-300 !py-2" />
+                </div>
+                <div>
+                  <label className="mb-1 block text-sm font-medium text-slate-700">Total No. of Days per Month</label>
+                  <Input defaultValue="26" className="!rounded-md !border-slate-300 !py-2" />
+                </div>
+                <div>
+                  <label className="mb-1 block text-sm font-medium text-slate-700">AM Duty (Hrs)</label>
+                  <Input defaultValue="4" className="!rounded-md !border-slate-300 !py-2" />
+                </div>
+                <div>
+                  <label className="mb-1 block text-sm font-medium text-slate-700">PM Duty (Hrs)</label>
+                  <Input defaultValue="4" className="!rounded-md !border-slate-300 !py-2" />
+                </div>
+                <div>
+                  <label className="mb-1 block text-sm font-medium text-slate-700">Website</label>
+                  <Input placeholder="Website" className="!rounded-md !border-slate-300 !py-2" />
+                </div>
+                <div>
+                  <label className="mb-1 block text-sm font-medium text-slate-700">Tax Identification No.</label>
+                  <Input placeholder="Tax Identification No." className="!rounded-md !border-slate-300 !py-2" />
+                </div>
+                <div>
+                  <label className="mb-1 block text-sm font-medium text-slate-700">Philhealth ID No.</label>
+                  <Input placeholder="Philhealth ID No." className="!rounded-md !border-slate-300 !py-2" />
+                </div>
+                <div>
+                  <label className="mb-1 block text-sm font-medium text-slate-700">Pag-ibig ID No.</label>
+                  <Input placeholder="Pag-ibig ID No." className="!rounded-md !border-slate-300 !py-2" />
+                </div>
+                <div>
+                  <label className="mb-1 block text-sm font-medium text-slate-700">SSS ID No.</label>
+                  <Input placeholder="SSS ID No." className="!rounded-md !border-slate-300 !py-2" />
+                </div>
+                <div>
+                  <label className="mb-1 block text-sm font-medium text-slate-700">Unit/Room No., Floor</label>
+                  <Input placeholder="Unit/Room No., Floor" className="!rounded-md !border-slate-300 !py-2" />
+                </div>
+                <div>
+                  <label className="mb-1 block text-sm font-medium text-slate-700">Building Name</label>
+                  <Input placeholder="Building Name" className="!rounded-md !border-slate-300 !py-2" />
+                </div>
+                <div className="md:col-span-2">
+                  <label className="mb-1 block text-sm font-medium text-slate-700">Lot No., Block No., Phase No., House No.</label>
+                  <Input placeholder="Lot No., Block No., Phase No., House No." className="!rounded-md !border-slate-300 !py-2" />
+                </div>
+                <div>
+                  <label className="mb-1 block text-sm font-medium text-slate-700">Street Name</label>
+                  <Input placeholder="Street Name" className="!rounded-md !border-slate-300 !py-2" />
+                </div>
+                <div>
+                  <label className="mb-1 block text-sm font-medium text-slate-700">Subdivision</label>
+                  <Input placeholder="Subdivision" className="!rounded-md !border-slate-300 !py-2" />
+                </div>
+                <div>
+                  <label className="mb-1 block text-sm font-medium text-slate-700">Barangay</label>
+                  <Input defaultValue="Balao" className="!rounded-md !border-slate-300 !py-2" />
+                </div>
+                <div>
+                  <label className="mb-1 block text-sm font-medium text-slate-700">Municipality/City</label>
+                  <Input defaultValue="Barili" className="!rounded-md !border-slate-300 !py-2" />
+                </div>
+                <div>
+                  <label className="mb-1 block text-sm font-medium text-slate-700">Province/State/Country</label>
+                  <Input defaultValue="Cebu, Philippines" className="!rounded-md !border-slate-300 !py-2" />
+                </div>
+                <div>
+                  <label className="mb-1 block text-sm font-medium text-slate-700">Zip Code</label>
+                  <Input defaultValue="6036" className="!rounded-md !border-slate-300 !py-2" />
+                </div>
+              </div>
 
-              <label className="block text-[30px] font-semibold text-slate-800">Report Contact Number</label>
-              <Input placeholder="Report Contact Number" className={inputClass} />
-
-              <label className="block text-[30px] font-semibold text-slate-800">HR Supervisor</label>
-              <Input placeholder="HR Supervisor" className={inputClass} />
-
-              <label className="block text-[30px] font-semibold text-slate-800">General Manager</label>
-              <Input placeholder="General Manager" className={inputClass} />
-
-              <label className="block text-[30px] font-semibold text-slate-800">Whole Day Duty (Hrs)</label>
-              <Input defaultValue="8" className={inputClass} />
-
-              <label className="block text-[30px] font-semibold text-slate-800">AM Duty (Hrs)</label>
-              <Input defaultValue="4" className={inputClass} />
-
-              <label className="block text-[30px] font-semibold text-slate-800">PM Duty (Hrs)</label>
-              <Input defaultValue="4" className={inputClass} />
-
-              <label className="block text-[30px] font-semibold text-slate-800">Total No. of Days per Month</label>
-              <Input defaultValue="26" className={inputClass} />
-
-              <label className="block text-[30px] font-semibold text-slate-800">Company Type</label>
-              <Input placeholder="Company Type" className={inputClass} />
-
-              <label className="block text-[30px] font-semibold text-slate-800">Website</label>
-              <Input placeholder="Website" className={inputClass} />
-
-              <label className="block text-[30px] font-semibold text-slate-800">Tax Identification No.</label>
-              <Input placeholder="Tax Identification No." className={inputClass} />
-
-              <label className="block text-[30px] font-semibold text-slate-800">Philhealth ID No.</label>
-              <Input placeholder="Philhealth ID No." className={inputClass} />
-
-              <label className="block text-[30px] font-semibold text-slate-800">Pag-ibig ID No.</label>
-              <Input placeholder="Pag-ibig ID No." className={inputClass} />
-
-              <label className="block text-[30px] font-semibold text-slate-800">SSS ID No.</label>
-              <Input placeholder="SSS ID No." className={inputClass} />
-
-              <label className="block text-[30px] font-semibold text-slate-800">Unit/Room No., Floor</label>
-              <Input placeholder="Unit/Room No., Floor" className={inputClass} />
-
-              <label className="block text-[30px] font-semibold text-slate-800">Building Name</label>
-              <Input placeholder="Building Name" className={inputClass} />
-
-              <label className="block text-[30px] font-semibold text-slate-800">Lot No., Block No., Phase No., House No.</label>
-              <Input placeholder="Lot No., Block No., Phase No., House No." className={inputClass} />
-
-              <label className="block text-[30px] font-semibold text-slate-800">Street Name</label>
-              <Input placeholder="Street Name" className={inputClass} />
-
-              <label className="block text-[30px] font-semibold text-slate-800">Subdivision</label>
-              <Input placeholder="Subdivision" className={inputClass} />
-
-              <label className="block text-[30px] font-semibold text-slate-800">Barangay</label>
-              <Input defaultValue="Balao" className={inputClass} />
-
-              <label className="block text-[30px] font-semibold text-slate-800">Municipality/City</label>
-              <Input defaultValue="Barili" className={inputClass} />
-
-              <label className="block text-[30px] font-semibold text-slate-800">Province/State/Country</label>
-              <Input defaultValue="Cebu, Philippines" className={inputClass} />
-
-              <label className="block text-[30px] font-semibold text-slate-800">Zip Code</label>
-              <Input defaultValue="6036" className={inputClass} />
-
-              <Button className="!rounded-sm !border-0 !bg-emerald-600 !px-5 !text-white hover:!bg-emerald-700 hover:!text-white">
-                Update
-              </Button>
+              <div className="mt-4 border-t border-slate-200 pt-3">
+                <Button className="!rounded-md !border-0 !bg-emerald-600 !px-5 !text-white hover:!bg-emerald-700 hover:!text-white">
+                  Update
+                </Button>
+              </div>
             </div>
           ) : activeTab === "notifications" ? (
-            <div className="space-y-4">
-              <p className="mb-0 text-[30px] italic text-slate-700">
-                Please select application types to recieve its application notifications.
-              </p>
+            <div className="rounded-md border border-slate-200 bg-slate-50/60 p-4">
+              <div className="mb-4">
+                <p className="mb-0 text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500">Notifications</p>
+                <h3 className="mb-1 text-lg font-semibold text-slate-800">Application Alerts</h3>
+                <p className="mb-0 text-sm text-slate-600">Choose which application types you want to receive notifications for.</p>
+              </div>
 
-              <table className="w-full border-collapse text-[32px]">
-                <thead>
-                  <tr>
-                    <th className="w-[140px] border border-slate-200 p-3 text-left font-medium" />
-                    <th className="border border-slate-200 p-3 text-left font-semibold">Application Type</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {notificationRows.map((label) => (
-                    <tr key={label}>
-                      <td className="border border-slate-200 p-3">
-                        <Checkbox
-                          checked={notificationTypes.includes(label)}
-                          onChange={(event) => {
-                            setNotificationTypes((current) =>
-                              event.target.checked ? [...current, label] : current.filter((item) => item !== label),
-                            );
-                          }}
-                        />
-                      </td>
-                      <td className="border border-slate-200 p-3">{label}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                {notificationRows.map((label) => {
+                  const checked = notificationTypes.includes(label);
+                  return (
+                    <label
+                      key={label}
+                      className={[
+                        "flex cursor-pointer items-center gap-2 rounded-md border px-3 py-2 transition",
+                        checked
+                          ? "border-emerald-300 bg-emerald-50 text-emerald-800"
+                          : "border-slate-200 bg-white text-slate-700 hover:border-slate-300",
+                      ].join(" ")}
+                    >
+                      <Checkbox
+                        checked={checked}
+                        onChange={(event) => {
+                          setNotificationTypes((current) =>
+                            event.target.checked ? [...current, label] : current.filter((item) => item !== label),
+                          );
+                        }}
+                      />
+                      <span className="text-sm font-medium">{label}</span>
+                    </label>
+                  );
+                })}
+              </div>
 
-              <Button className="!rounded-sm !border-0 !bg-emerald-600 !px-5 !text-white hover:!bg-emerald-700 hover:!text-white">
-                SAVE
-              </Button>
+              <div className="mt-4 border-t border-slate-200 pt-3">
+                <Button className="!rounded-md !border-0 !bg-emerald-600 !px-5 !text-white hover:!bg-emerald-700 hover:!text-white">
+                  SAVE
+                </Button>
+              </div>
             </div>
           ) : (
             <Table

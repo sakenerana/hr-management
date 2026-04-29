@@ -22,11 +22,7 @@ export default function DailyTimeRecordPage() {
       </div>
 
       <section className="classic-module-shell rounded-sm border border-slate-200 bg-white shadow-sm">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-4 py-3">
-          <h1 className="mb-0 flex items-center gap-2 text-[24px] font-normal text-slate-900">
-            <PrinterOutlined />
-            <span>Daily Time Record</span>
-          </h1>
+        <div className="flex flex-wrap items-center justify-end gap-3 border-b border-slate-200 px-4 py-3">
           <div className="flex flex-wrap items-center gap-2">
             <Button icon={<SearchOutlined />} className="!rounded-sm !border-0 !bg-sky-500 !text-white hover:!bg-sky-600 hover:!text-white">
               Compute DTR

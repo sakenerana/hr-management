@@ -1,4 +1,4 @@
-import { DownloadOutlined, ImportOutlined, TeamOutlined } from "@ant-design/icons";
+import { DownloadOutlined, ImportOutlined } from "@ant-design/icons";
 import { Button, Select, Table } from "antd";
 import { useState } from "react";
 import AppBreadcrumb from "../../components/AppBreadcrumb";
@@ -16,11 +16,7 @@ export default function AdminPerformanceBasedRecordPage() {
       </div>
 
       <section className="classic-module-shell rounded-sm border border-slate-200 bg-white shadow-sm">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-4 py-3">
-          <h1 className="mb-0 flex items-center gap-2 text-[35px] font-normal text-slate-900">
-            <TeamOutlined />
-            <span>Performance Base Record</span>
-          </h1>
+        <div className="flex flex-wrap items-center justify-end gap-3 border-b border-slate-200 px-4 py-3">
           <div className="flex flex-wrap items-center gap-2">
             <Button icon={<DownloadOutlined />} className="!rounded-sm !border-0 !bg-emerald-600 !text-white hover:!bg-emerald-700 hover:!text-white">
               Download PBR Format

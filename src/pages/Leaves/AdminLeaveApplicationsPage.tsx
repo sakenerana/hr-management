@@ -34,11 +34,7 @@ export default function AdminLeaveApplicationsPage() {
       </div>
 
       <section className="classic-module-shell rounded-sm border border-slate-200 bg-white shadow-sm">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-4 py-3">
-          <h1 className="mb-0 flex items-center gap-2 text-[35px] font-normal text-slate-900">
-            <FileOutlined />
-            <span>Leave Applications</span>
-          </h1>
+        <div className="flex flex-wrap items-center justify-end gap-3 border-b border-slate-200 px-4 py-3">
           <Button icon={<FileOutlined />} className="!rounded-sm !border-0 !bg-sky-600 !text-white hover:!bg-sky-700 hover:!text-white">
             New Leave
           </Button>
@@ -73,8 +69,8 @@ export default function AdminLeaveApplicationsPage() {
             </div>
 
             <div className="flex flex-col items-end gap-2">
-              <p className="mb-0 text-[22px] text-slate-700">No. of Records:0</p>
-              <div className="flex items-center gap-2 text-[26px] text-slate-700">
+              <p className="mb-0 text-[14px] text-slate-700">No. of Records: 0</p>
+              <div className="flex items-center gap-2 text-base text-slate-700">
                 <span className="font-semibold">Status:</span>
                 <Select
                   value={status}

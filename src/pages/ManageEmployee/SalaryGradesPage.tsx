@@ -98,7 +98,8 @@ export default function SalaryGradesPage() {
 
   return (
     <div className="space-y-3 px-0.5 py-0">
-      <div className="flex items-center">        <AppBreadcrumb parent="Salary Grades" current="Setup" />
+      <div className="flex items-center">
+        <AppBreadcrumb parent="Salary Grades" current="Setup" />
       </div>
 
       <div className="grid gap-6 xl:grid-cols-[minmax(0,0.98fr)_minmax(0,1fr)]">
@@ -168,7 +169,7 @@ export default function SalaryGradesPage() {
               <div className="flex items-center gap-2 text-sm text-slate-700">
                 <span>Search:</span>
                 <Input value={search} onChange={(event) => setSearch(event.target.value)} className="w-[200px]" />
-      </div>
+              </div>
             </div>
 
             <Table
@@ -176,8 +177,9 @@ export default function SalaryGradesPage() {
               dataSource={filteredGrades}
               columns={columns}
               pagination={{ pageSize, position: ["bottomRight"] }}
-              scroll={{ x: 780 }} />
-      </div>
+              scroll={{ x: 780 }}
+            />
+          </div>
         </section>
       </div>
     </div>

@@ -21,8 +21,7 @@ export default function DeductionsPage() {
       </div>
 
       <section className="classic-module-shell rounded-sm border border-slate-200 bg-white shadow-sm">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-4 py-3">
-          <h1 className="mb-0 text-[24px] font-normal text-slate-900">Deductions</h1>
+        <div className="flex flex-wrap items-center justify-end gap-3 border-b border-slate-200 px-4 py-3">
           <div className="flex flex-wrap items-center gap-2">
             <Button icon={<DownloadOutlined />} className="!rounded-sm !border-0 !bg-emerald-600 !text-white hover:!bg-emerald-700 hover:!text-white">
               Download Deduction Format

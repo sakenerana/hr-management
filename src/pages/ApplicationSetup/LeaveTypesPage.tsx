@@ -33,28 +33,15 @@ export default function LeaveTypesPage() {
 
   return (
     <div className="space-y-3 px-0.5 py-0">
-      <div className="flex items-center justify-between">
-        <h1 className="mb-0 text-4xl font-normal text-slate-900">Leave Types</h1>
+      <div className="flex items-center">
         <AppBreadcrumb parent="Leave Types" current="Setup" />
       </div>
-
-      <section className="rounded-sm border border-slate-200 bg-[#3d7fb8] px-5 py-5 text-white shadow-sm">
-        <div className="flex items-center gap-4">
-          <div className="flex h-20 w-20 items-center justify-center rounded-full border-8 border-white/70 bg-white/20 text-lg font-semibold">
-            LOGO
-          </div>
-          <div>
-            <h2 className="mb-1 text-[40px] font-normal text-white">Golden Garfields Development Corporation</h2>
-            <p className="mb-0 text-[28px] font-semibold text-white">Balao, Barili, Cebu 6037 Philippines</p>
-          </div>
-        </div>
-      </section>
 
       <div className="grid gap-4 xl:grid-cols-[minmax(430px,1fr)_minmax(560px,1fr)]">
         <section className="rounded-sm border border-slate-200 border-t-2 border-t-amber-500 bg-white shadow-sm">
           <div className="border-b border-slate-200 px-4 py-3">
             <div className="flex items-center justify-between gap-2">
-              <h2 className="mb-0 text-[30px] font-normal text-slate-900">Setup</h2>
+              <h2 className="mb-0 text-[18px] font-normal text-slate-900">Setup</h2>
               <Button className="!rounded-sm !border-0 !bg-sky-600 !text-white hover:!bg-sky-700 hover:!text-white">Accumulate Credits</Button>
             </div>
           </div>
@@ -126,7 +113,7 @@ export default function LeaveTypesPage() {
 
         <section className="rounded-sm border border-slate-200 border-t-2 border-t-sky-500 bg-white shadow-sm">
           <div className="border-b border-slate-200 px-4 py-3">
-            <h2 className="mb-0 text-[30px] font-normal text-slate-900">List</h2>
+            <h2 className="mb-0 text-[18px] font-normal text-slate-900">List</h2>
           </div>
 
           <div className="space-y-3 px-4 py-4">
@@ -165,3 +152,7 @@ export default function LeaveTypesPage() {
     </div>
   );
 }
+
+
+
+

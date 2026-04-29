@@ -1,4 +1,4 @@
-import { CalendarOutlined, CloseOutlined, PlusOutlined, SearchOutlined, StopOutlined } from "@ant-design/icons";
+import { CloseOutlined, PlusOutlined, SearchOutlined, StopOutlined } from "@ant-design/icons";
 import { App, Button, DatePicker, Input, Select, Space, Table, Tag } from "antd";
 import dayjs from "dayjs";
 import { useMemo, useState } from "react";
@@ -69,11 +69,6 @@ export default function AttendancePage() {
       </div>
 
       <div className="classic-module-shell rounded-sm border border-slate-200 bg-white p-4 shadow-sm md:p-5">
-        <div className="mb-4 flex items-center gap-2 border-b border-slate-200 pb-3">
-          <CalendarOutlined className="text-slate-700" />
-          <h1 className="mb-0 text-[24px] font-normal text-slate-900">Periods</h1>
-        </div>
-
         <div className="mb-4 grid gap-3 lg:grid-cols-[1fr_1fr_1fr_2fr_auto]">
           <div>
             <p className="mb-1 text-sm font-semibold text-slate-800">Payroll Period</p>

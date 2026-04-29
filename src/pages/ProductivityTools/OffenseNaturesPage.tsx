@@ -22,43 +22,30 @@ export default function OffenseNaturesPage() {
 
   return (
     <div className="space-y-3 px-0.5 py-0">
-      <div className="flex items-center justify-between">
-        <h1 className="mb-0 text-4xl font-normal text-slate-900">Offense Nature</h1>
+      <div className="flex items-center">
         <AppBreadcrumb parent="Offense Nature" current="Setup" />
       </div>
-
-      <section className="rounded-sm border border-slate-200 bg-[#3d7fb8] px-5 py-5 text-white shadow-sm">
-        <div className="flex items-center gap-4">
-          <div className="flex h-20 w-20 items-center justify-center rounded-full border-8 border-white/70 bg-white/20 text-lg font-semibold">
-            LOGO
-          </div>
-          <div>
-            <h2 className="mb-1 text-[40px] font-normal text-white">Golden Garfields Development Corporation</h2>
-            <p className="mb-0 text-[28px] font-semibold text-white">Balao, Barili, Cebu 6037 Philippines</p>
-          </div>
-        </div>
-      </section>
 
       <div className="grid gap-4 xl:grid-cols-[minmax(430px,1fr)_minmax(560px,1fr)]">
         <section className="rounded-sm border border-slate-200 border-t-2 border-t-amber-500 bg-white shadow-sm">
           <div className="border-b border-slate-200 px-4 py-3">
-            <h2 className="mb-0 text-[30px] font-normal text-slate-900">Setup</h2>
+            <h2 className="mb-0 text-[18px] font-normal text-slate-900">Setup</h2>
           </div>
 
           <div className="space-y-4 px-4 py-4">
             <div>
-              <label className="mb-1.5 block text-lg font-semibold text-slate-800">Code</label>
-              <Input placeholder="Input Code Name" className="!rounded-none !border-slate-300 !py-2" />
+              <label className="mb-1.5 block text-[15px] font-semibold text-slate-800">Code</label>
+              <Input placeholder="Input Code Name" className="!rounded-sm !border-slate-300 !py-2" />
             </div>
 
             <div>
-              <label className="mb-1.5 block text-lg font-semibold text-slate-800">Sequence</label>
-              <Input placeholder="Input Sequence" className="!rounded-none !border-slate-300 !py-2" />
+              <label className="mb-1.5 block text-[15px] font-semibold text-slate-800">Sequence</label>
+              <Input placeholder="Input Sequence" className="!rounded-sm !border-slate-300 !py-2" />
             </div>
 
             <div>
-              <label className="mb-1.5 block text-lg font-semibold text-slate-800">Description</label>
-              <Input placeholder="Input Description" className="!rounded-none !border-slate-300 !py-2" />
+              <label className="mb-1.5 block text-[15px] font-semibold text-slate-800">Description</label>
+              <Input placeholder="Input Description" className="!rounded-sm !border-slate-300 !py-2" />
             </div>
           </div>
 
@@ -70,12 +57,12 @@ export default function OffenseNaturesPage() {
 
         <section className="rounded-sm border border-slate-200 border-t-2 border-t-sky-500 bg-white shadow-sm">
           <div className="border-b border-slate-200 px-4 py-3">
-            <h2 className="mb-0 text-[30px] font-normal text-slate-900">Nature of Offense List</h2>
+            <h2 className="mb-0 text-[18px] font-normal text-slate-900">Nature of Offense List</h2>
           </div>
 
           <div className="space-y-3 px-4 py-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-2 text-base text-slate-700">
+              <div className="flex items-center gap-2 text-sm text-slate-700">
                 <span>Show</span>
                 <Select
                   value={pageSize}
@@ -85,7 +72,7 @@ export default function OffenseNaturesPage() {
                 />
                 <span>entries</span>
               </div>
-              <div className="flex items-center gap-2 text-base text-slate-700">
+              <div className="flex items-center gap-2 text-sm text-slate-700">
                 <span>Search:</span>
                 <Input value={search} onChange={(event) => setSearch(event.target.value)} className="w-[220px]" />
               </div>
@@ -110,3 +97,10 @@ export default function OffenseNaturesPage() {
     </div>
   );
 }
+
+
+
+
+
+
+
