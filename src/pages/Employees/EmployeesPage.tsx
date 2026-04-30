@@ -9,6 +9,7 @@ import {
 } from "@ant-design/icons";
 import { App, Button, Input, Popconfirm, Select, Space, Table, Tag } from "antd";
 import { useMemo, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import AppBreadcrumb from "../../components/AppBreadcrumb";
 import { useHrStore } from "../../store/hrStore";
 import EmployeeFormModal from "./EmployeeFormModal";
@@ -37,6 +38,7 @@ function renderLegacyStatus(status: string) {
 
 export default function EmployeesPage() {
   const { message } = App.useApp();
+  const navigate = useNavigate();
   const employees = useHrStore((state: any) => state.employees as any[]);
   const payroll = useHrStore((state: any) => state.payroll as any[]);
   const addEmployee = useHrStore((state) => state.addEmployee);
@@ -112,7 +114,7 @@ export default function EmployeesPage() {
             <Button icon={<UploadOutlined />} className="!rounded-sm !bg-amber-500 !text-white hover:!bg-amber-600 hover:!text-white" onClick={() => message.info("Upload workflow is not connected yet.")}>
               Upload New Employee
             </Button>
-            <Button type="primary" icon={<PlusOutlined />} className="!rounded-sm !bg-emerald-600 hover:!bg-emerald-700" onClick={() => setModalOpen(true)}>
+            <Button type="primary" icon={<PlusOutlined />} className="!rounded-sm !bg-emerald-600 hover:!bg-emerald-700" onClick={() => navigate("/employees/new")}>
               Add New Employee
             </Button>
           </Space>

@@ -1,6 +1,7 @@
 import { PlusOutlined, SafetyCertificateOutlined, TeamOutlined, UserSwitchOutlined } from "@ant-design/icons";
 import { Button, Input, Select, Table, Tag } from "antd";
 import { useMemo, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import AppBreadcrumb from "../../components/AppBreadcrumb";
 
 const roleCatalog = [
@@ -114,6 +115,7 @@ const accessColumns = [
 ];
 
 export default function RolesPage() {
+  const navigate = useNavigate();
   const [pageSize, setPageSize] = useState(10);
   const [search, setSearch] = useState("");
 
@@ -188,7 +190,7 @@ export default function RolesPage() {
 
       <div className="rounded-sm border border-slate-200 border-t-2 border-t-sky-500 bg-white shadow-sm">
         <div className="border-b border-slate-200 px-5 py-4">
-          <Button type="primary" icon={<PlusOutlined />} className="!bg-sky-600 hover:!bg-sky-700">
+          <Button type="primary" icon={<PlusOutlined />} onClick={() => navigate("/roles/new")} className="!bg-sky-600 hover:!bg-sky-700">
             Add New Role
           </Button>
         </div>

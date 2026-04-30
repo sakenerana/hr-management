@@ -4,6 +4,7 @@ import {
 } from "@ant-design/icons";
 import { Button, Input, Select, Table, Tag } from "antd";
 import { useMemo, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import AppBreadcrumb from "../../components/AppBreadcrumb";
 
 const subscriptionRows = [
@@ -60,6 +61,7 @@ const statusTone = {
 };
 
 export default function SubscriptionsPage() {
+  const navigate = useNavigate();
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("All");
   const [pageSize, setPageSize] = useState(10);
@@ -119,7 +121,12 @@ export default function SubscriptionsPage() {
           </div>
 
           <div className="flex flex-wrap gap-2">
-            <Button type="primary" icon={<PlusOutlined />} className="!h-9 !rounded-md !bg-green-600 !px-3.5 hover:!bg-green-700">
+            <Button
+              type="primary"
+              icon={<PlusOutlined />}
+              onClick={() => navigate("/subscriptions/new")}
+              className="!h-9 !rounded-md !bg-green-600 !px-3.5 hover:!bg-green-700"
+            >
               Create New
             </Button>
             <Button icon={<PrinterOutlined />} className="!h-9 !rounded-md !px-3.5">

@@ -2,6 +2,7 @@ import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import AppLayout from "./layouts/AppLayout";
 import AttendancePage from "./pages/Attendance/AttendancePage";
 import EmployeesPage from "./pages/Employees/EmployeesPage";
+import EmployeesNewPage from "./pages/Employees/EmployeesNewPage";
 import BranchOfficePage from "./pages/ManageEmployee/BranchOfficePage";
 import DepartmentsPage from "./pages/ManageEmployee/DepartmentsPage";
 import EmployeeLevelsPage from "./pages/ManageEmployee/EmployeeLevelsPage";
@@ -39,6 +40,13 @@ import SalaryGradesPage from "./pages/ManageEmployee/SalaryGradesPage";
 import PayrollPage from "./pages/Payroll/PayrollPage";
 import OnlineInOutPage from "./pages/OnlineInOut/OnlineInOutPage";
 import EmployeePortalPage from "./pages/Portal/EmployeePortalPage";
+import AdvancesApplicationNewPage from "./pages/Portal/AdvancesApplicationNewPage";
+import ChangeShiftApplicationNewPage from "./pages/Portal/ChangeShiftApplicationNewPage";
+import ComplaintApplicationNewPage from "./pages/Portal/ComplaintApplicationNewPage";
+import LeaveApplicationNewPage from "./pages/Portal/LeaveApplicationNewPage";
+import OvertimeApplicationNewPage from "./pages/Portal/OvertimeApplicationNewPage";
+import TravelOrderApplicationNewPage from "./pages/Portal/TravelOrderApplicationNewPage";
+import UndertimeApplicationNewPage from "./pages/Portal/UndertimeApplicationNewPage";
 import PortalRequestPage from "./pages/Portal/PortalRequestPage";
 import DashboardPage from "./pages/Dashboard/DashboardPage";
 import BiometricPage from "./pages/ScheduleSetup/BiometricPage";
@@ -49,8 +57,11 @@ import ShiftsPage from "./pages/ScheduleSetup/ShiftsPage";
 import ScheduleTemplateBiometricPage from "./pages/ScheduleSetup/ScheduleTemplateBiometricPage";
 import ScheduleTemplatesPage from "./pages/ScheduleSetup/ScheduleTemplatesPage";
 import RolesPage from "./pages/Users/RolesPage";
+import RolesNewPage from "./pages/Users/RolesNewPage";
+import UsersNewPage from "./pages/Users/UsersNewPage";
 import UsersPage from "./pages/Users/UsersPage";
 import SubscriptionsPage from "./pages/Subscriptions/SubscriptionsPage";
+import SubscriptionsNewPage from "./pages/Subscriptions/SubscriptionsNewPage";
 import PhilhealthSetupPage from "./pages/PremiumSetup/PhilhealthSetupPage";
 import SssPremiumSetupPage from "./pages/PremiumSetup/SssPremiumSetupPage";
 import WithholdingTaxSetupPage from "./pages/PremiumSetup/WithholdingTaxSetupPage";
@@ -99,7 +110,9 @@ export default function App() {
           <Route path="dashboard" element={<DashboardPage />} />
           <Route path="profile" element={<Navigate to="/dashboard" replace />} />
           <Route path="users" element={<UsersPage />} />
+          <Route path="users/new" element={<UsersNewPage />} />
           <Route path="roles" element={<RolesPage />} />
+          <Route path="roles/new" element={<RolesNewPage />} />
           <Route path="manage-employee/salary-grade" element={<SalaryGradesPage />} />
           <Route path="manage-employee/departments" element={<DepartmentsPage />} />
           <Route path="manage-employee/employee-level" element={<EmployeeLevelsPage />} />
@@ -120,6 +133,7 @@ export default function App() {
           <Route path="schedule-setup/public-ip" element={<PublicIpAddressPage />} />
           <Route path="guidelines" element={<GuidelinesPage />} />
           <Route path="employees" element={<EmployeesPage />} />
+          <Route path="employees/new" element={<EmployeesNewPage />} />
           <Route path="periods" element={<AttendancePage />} />
           <Route path="attendance" element={<Navigate to="/periods" replace />} />
           <Route path="leaves" element={<LeavesPage />} />
@@ -148,6 +162,13 @@ export default function App() {
           <Route path="payroll" element={<PayrollPage />} />
           <Route path="online-in-out" element={<OnlineInOutPage />} />
           <Route path="portal" element={<EmployeePortalPage />} />
+          <Route path="portal/leave/new" element={<LeaveApplicationNewPage />} />
+          <Route path="portal/overtime/new" element={<OvertimeApplicationNewPage />} />
+          <Route path="portal/undertime/new" element={<UndertimeApplicationNewPage />} />
+          <Route path="portal/travel-order/new" element={<TravelOrderApplicationNewPage />} />
+          <Route path="portal/change-shift/new" element={<ChangeShiftApplicationNewPage />} />
+          <Route path="portal/complaint/new" element={<ComplaintApplicationNewPage />} />
+          <Route path="portal/advances/new" element={<AdvancesApplicationNewPage />} />
           <Route path="portal/:requestType" element={<PortalRequestPage />} />
           <Route path="daily-time-record" element={<DailyTimeRecordPage />} />
           <Route path="dtr-monitoring" element={<AdminDtrMonitoringPage />} />
@@ -163,6 +184,7 @@ export default function App() {
           <Route path="custom-report" element={<CustomReportPage />} />
           <Route path="remittance-accounting-report" element={<RemittanceAccountingReportPage />} />
           <Route path="subscriptions" element={<SubscriptionsPage />} />
+          <Route path="subscriptions/new" element={<SubscriptionsNewPage />} />
           <Route path="philhealth" element={<PhilhealthSetupPage />} />
           <Route path="sss-premium" element={<SssPremiumSetupPage />} />
           <Route path="withholding-tax" element={<WithholdingTaxSetupPage />} />

@@ -561,6 +561,27 @@ body {
   color: #e2e8f0;
 }
 
+.leave-new-calendar .profile-calendar-cell {
+  min-height: 64px;
+  padding: 6px;
+  gap: 4px;
+}
+
+.leave-new-calendar .ant-picker-calendar .ant-picker-content th {
+  height: 24px;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+}
+
+.leave-new-calendar .profile-calendar-number {
+  font-size: 12px;
+}
+
+.leave-new-calendar .profile-calendar-pill {
+  padding: 2px 6px;
+  font-size: 9px;
+}
+
 .ant-table-wrapper .ant-table {
   border: 1px solid #dbe4ef;
   border-radius: 6px;

@@ -10,14 +10,12 @@ import {
   UserOutlined,
   WalletOutlined,
 } from "@ant-design/icons";
-import { App, Breadcrumb, Button, Input, Modal, Select, Space, Table, Tag } from "antd";
+import { Breadcrumb, Button, Input, Modal, Select, Space, Table, Tag } from "antd";
 import dayjs from "dayjs";
 import { useMemo, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useHrStore } from "../../store/hrStore";
 import { formatDate } from "../../utils/hrUtils";
-import LeaveFormModal from "../Leaves/LeaveFormModal";
-import PortalRequestModal from "./PortalRequestModal";
 
 const requestConfig = {
   leave: {
@@ -74,7 +72,6 @@ const requestConfig = {
 const adminStyleTypes = ["leave", "overtime", "undertime", "travel-order", "change-shift", "complaint", "advances"];
 
 export default function PortalRequestPage() {
-  const { message } = App.useApp();
   const navigate = useNavigate();
   const { requestType = "leave" } = useParams();
   const config = requestConfig[requestType] || requestConfig.leave;
@@ -84,14 +81,9 @@ export default function PortalRequestPage() {
   const undertimeRequests = useHrStore((state) => state.undertimeRequests);
   const travelOrders = useHrStore((state) => state.travelOrders);
   const profile = useHrStore((state) => state.profile);
-  const applyLeave = useHrStore((state) => state.applyLeave);
-  const addOvertimeRequest = useHrStore((state) => state.addOvertimeRequest);
-  const addUndertimeRequest = useHrStore((state) => state.addUndertimeRequest);
-  const addTravelOrder = useHrStore((state) => state.addTravelOrder);
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("All");
   const [pageSize, setPageSize] = useState(10);
-  const [open, setOpen] = useState(false);
   const [showPlaceholderModal, setShowPlaceholderModal] = useState(false);
 
   const currentEmployee = useMemo(
@@ -325,10 +317,24 @@ export default function PortalRequestPage() {
                 type="primary"
                 icon={<PlusOutlined />}
                 onClick={() => {
-                  if (["change-shift", "complaint", "advances"].includes(requestType)) {
+                  if (requestType === "leave") {
+                    navigate("/portal/leave/new");
+                  } else if (requestType === "overtime") {
+                    navigate("/portal/overtime/new");
+                  } else if (requestType === "undertime") {
+                    navigate("/portal/undertime/new");
+                  } else if (requestType === "travel-order") {
+                    navigate("/portal/travel-order/new");
+                  } else if (requestType === "change-shift") {
+                    navigate("/portal/change-shift/new");
+                  } else if (requestType === "complaint") {
+                    navigate("/portal/complaint/new");
+                  } else if (requestType === "advances") {
+                    navigate("/portal/advances/new");
+                  } else if (["change-shift", "complaint"].includes(requestType)) {
                     setShowPlaceholderModal(true);
                   } else {
-                    setOpen(true);
+                    setShowPlaceholderModal(true);
                   }
                 }}
                 className="!h-9 !rounded-md !bg-green-600 !px-3.5 hover:!bg-green-700"
@@ -369,38 +375,6 @@ export default function PortalRequestPage() {
               scroll={{ x: requestType === "undertime" ? 960 : requestType === "travel-order" ? 1360 : requestType === "change-shift" ? 1120 : requestType === "complaint" ? 1080 : requestType === "advances" ? 1080 : 1280 }} />
       </div>
         </div>
-
-        <LeaveFormModal
-          open={open && requestType === "leave"}
-          employees={[currentEmployee]}
-          onCancel={() => setOpen(false)}
-          onSubmit={(values) => {
-            applyLeave(values);
-            message.success("Leave request submitted");
-            setOpen(false);
-          }}
-        />
-
-        <PortalRequestModal
-          open={open && ["overtime", "undertime", "travel-order"].includes(requestType)}
-          requestType={requestType}
-          onCancel={() => setOpen(false)}
-          onSubmit={(values) => {
-            const payload = { ...values, employeeId: currentEmployee.id };
-
-            if (requestType === "overtime") {
-              addOvertimeRequest(payload);
-              message.success("Overtime request submitted");
-            } else if (requestType === "undertime") {
-              addUndertimeRequest(payload);
-              message.success("Undertime request submitted");
-            } else if (requestType === "travel-order") {
-              addTravelOrder(payload);
-              message.success("Travel order submitted");
-            }
-
-            setOpen(false);
-          }} />
       </div>
     );
   }
